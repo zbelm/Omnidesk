@@ -1,0 +1,50 @@
+appId: app.omnidesk.desktop
+productName: OmniDesk
+copyright: OmniDesk
+directories:
+  output: release
+  buildResources: build
+# Use the Electron that is already installed (same version we develop and test with) instead of downloading another copy.
+electronDist: node_modules/electron/dist
+electronVersion: 45.2.3
+files:
+  - out/**
+  - package.json
+  # Source maps, type declarations and docs are never loaded at run time.
+  - "!**/node_modules/**/*.{map,md,markdown}"
+  - "!**/node_modules/**/*.d.{ts,mts,cts}"
+  # better-sqlite3 ships C sources and binaries for every OS; Windows x64 only is needed.
+  - "!**/node_modules/better-sqlite3/{deps,src}/**"
+  - "!**/node_modules/better-sqlite3/prebuilds/{darwin,linux,linuxmusl}-*"
+  - "!**/node_modules/better-sqlite3/prebuilds/win32-arm64.node"
+asar: true
+# Native modules cannot be loaded from inside an asar archive.
+asarUnpack:
+  - node_modules/better-sqlite3/**
+  - node_modules/@lydell/**
+# SQL migrations are read from disk at start-up (see src/main/db/index.ts).
+extraResources:
+  - from: drizzle
+    to: drizzle
+npmRebuild: true
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.png
+  artifactName: OmniDesk-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  shortcutName: OmniDesk
+# Hardening of the packaged Electron binary. OmniDesk starts agents with the system Node, never with Electron-as-Node.
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false

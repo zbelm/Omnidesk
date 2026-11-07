@@ -1,0 +1,21 @@
+CREATE INDEX `idx_agent_events_session` ON `agent_events` (`session_id`);--> statement-breakpoint
+CREATE INDEX `idx_agent_sessions_project` ON `agent_sessions` (`project_id`);--> statement-breakpoint
+CREATE INDEX `idx_artifacts_project` ON `artifacts` (`project_id`);--> statement-breakpoint
+CREATE INDEX `idx_assistants_project` ON `assistants` (`project_id`);--> statement-breakpoint
+CREATE INDEX `idx_comparison_results_comparison` ON `comparison_results` (`comparison_id`,`position`);--> statement-breakpoint
+CREATE INDEX `idx_comparisons_created` ON `comparisons` (`created_at`);--> statement-breakpoint
+CREATE INDEX `idx_comparisons_project` ON `comparisons` (`project_id`);--> statement-breakpoint
+CREATE INDEX `idx_comparisons_assistant` ON `comparisons` (`assistant_id`);--> statement-breakpoint
+CREATE INDEX `idx_conversations_project` ON `conversations` (`project_id`);--> statement-breakpoint
+CREATE INDEX `idx_conversations_assistant` ON `conversations` (`assistant_id`);--> statement-breakpoint
+CREATE INDEX `idx_conversations_updated` ON `conversations` (`updated_at`);--> statement-breakpoint
+CREATE INDEX `idx_file_versions_file` ON `file_versions` (`project_id`,`path`);--> statement-breakpoint
+CREATE INDEX `idx_messages_conversation` ON `messages` (`conversation_id`,`created_at`);--> statement-breakpoint
+CREATE INDEX `idx_run_steps_run` ON `run_steps` (`run_id`);--> statement-breakpoint
+CREATE INDEX `idx_skills_project` ON `skills` (`project_id`);--> statement-breakpoint
+CREATE INDEX `idx_workflow_events_run` ON `workflow_events` (`run_id`);--> statement-breakpoint
+CREATE INDEX `idx_workflow_runs_workflow` ON `workflow_runs` (`workflow_id`);--> statement-breakpoint
+CREATE INDEX `idx_workflow_runs_project` ON `workflow_runs` (`project_id`);--> statement-breakpoint
+CREATE INDEX `idx_workflow_steps_workflow` ON `workflow_steps` (`workflow_id`);--> statement-breakpoint
+CREATE INDEX `idx_workflow_steps_assistant` ON `workflow_steps` (`assistant_id`);--> statement-breakpoint
+CREATE INDEX `idx_workflows_project` ON `workflows` (`project_id`);
